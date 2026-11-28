@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+plan.json
+proposals.json
+review.json
+request.json
+response.json
+matches.json
+integrity.json
+draft.zip

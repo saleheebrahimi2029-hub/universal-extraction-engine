@@ -1,0 +1,69 @@
+"""Local CLI. Outputs can contain private text; create only new owner-only files."""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+from . import engine as e
+
+
+def read(path):
+    with Path(path).open("rb") as stream:
+        raw = stream.read(e.MAX_JSON + 1)
+    e.require(len(raw) <= e.MAX_JSON, "INPUT_LIMIT")
+    return raw
+
+
+def write(path, raw):
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(raw)
+    except OSError:
+        Path(path).unlink(missing_ok=True)
+        raise
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    subs = parser.add_subparsers(dest="command", required=True)
+    p = subs.add_parser("plan"); p.add_argument("sources", nargs="+"); p.add_argument("--authorized", action="store_true"); p.add_argument("-o", required=True)
+    p = subs.add_parser("profile"); p.add_argument("category", choices=sorted(e.PROFILES)); p.add_argument("-o", required=True)
+    p = subs.add_parser("search"); p.add_argument("plan"); p.add_argument("query"); p.add_argument("-o", required=True)
+    p = subs.add_parser("review"); p.add_argument("plan"); p.add_argument("proposals"); p.add_argument("-o", required=True)
+    for command in ("construct", "package"):
+        p = subs.add_parser(command); p.add_argument("plan"); p.add_argument("proposals"); p.add_argument("candidate")
+        if command == "package":
+            p.add_argument("response")
+        p.add_argument("-o", required=True)
+    p = subs.add_parser("verify"); p.add_argument("archive"); p.add_argument("-o", required=True)
+    args = parser.parse_args(argv)
+    try:
+        command = args.command
+        if command == "plan":
+            result = e.plan(args.sources, authorized=args.authorized)
+        elif command == "profile":
+            result = e.profile(args.category)
+        elif command == "verify":
+            result = e.verify_archive(read(args.archive))
+        else:
+            plan = e.decode(read(args.plan))
+            if command == "search":
+                result = e.search(plan, args.query)
+            else:
+                proposals = e.decode(read(args.proposals))
+                if command == "review":
+                    result = e.review(plan, proposals)
+                elif command == "construct":
+                    result = e.construction_request(plan, proposals, args.candidate)
+                else:
+                    result = e.package_draft(plan, proposals, args.candidate, e.decode(read(args.response)))
+        write(args.o, result if isinstance(result, bytes) else e.encode(result) + b"\n")
+    except (e.Invalid, OSError):
+        print("UIEE rejected input or output; verify scope, format, bounds and output path.", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

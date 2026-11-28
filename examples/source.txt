@@ -1,0 +1,1 @@
+To check a label, compare it with the reference twice.

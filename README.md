@@ -1,29 +1,33 @@
-# Universal Intelligence Extraction Engine (UIEE)
+# Universal Extraction Engine (UIEE)
 
-**Public host-native instruction preview · 0.1-preview.1**
+Public preview: Python host-exchange package `0.1.0a1` and host-native skill.
 
-An independent, evidence-driven AI workflow for knowledge and capability extraction, semantic reconstruction, pattern discovery, classification, provenance review, and structured asset generation across authorized sources.
+UIEE separates semantic reasoning by an authorized AI host from deterministic local evidence checking and draft packaging. The public Python implementation is dependency-free at runtime and does not contact a model or external service.
 
 ## Start here
 
-- [UIEE.md](UIEE.md) — self-contained instructions; open or copy into a compatible AI host, or attach it as a file.
-- [skills/uiee/SKILL.md](skills/uiee/SKILL.md) — portable skill entry with [type-specific profiles](skills/uiee/references/asset-profiles.md) for hosts supporting skill folders.
-- [Quick start in Persian](QUICKSTART.fa.md) — use in a conversation or project.
-- [Release status](RELEASE-STATUS.md) — capabilities, boundaries, and unverified features.
+- [Host-native workflow](UIEE.md) — use in an AI conversation environment with supported retrieval.
+- [Portable skill](skills/uiee/SKILL.md) and [asset profiles](skills/uiee/references/asset-profiles.md).
+- [Python workflow](docs/PYTHON.md) and [synthetic example](examples/demo.py).
+- [Persian quick start](QUICKSTART.fa.md) and [release status](RELEASE-STATUS.md).
 
-## What this preview does
+## Install
 
-Discover → semantic analysis → evidence-linked passports → reconstruction → type-specific draft files → critique and repair → verification plan.
+Python 3.11 or newer, from this repository checkout:
 
-Ten categories: Skill, Agent, Engine, Tool, Workflow, Contract, Knowledge, Evaluation, Template, Dataset. Construction profiles cover 258 required section slots (including common sections repeated per type) and 67 verification axes.
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+uiee --help
+python -m unittest discover -s tests -v
+python examples/demo.py
+```
 
-This preview relies on the host model and its available authorized retrieval and file tools. No separate paid API is mandatory. It is **not** a standalone Python wheel, automatic account-wide history connector, or independently verified production release. No guaranteed semantic accuracy, runtime isolation, or exhaustive conversation access is claimed.
+The virtual environment activation command above is for POSIX shells. Build tooling requires setuptools; no mandatory paid API or runtime package dependencies.
 
-## Quick start
+## Pipeline
 
-1. Open or attach UIEE.md in an AI environment that can retrieve your authorized sources.
-2. Specify the project or source scope. Ask the host to run the entry command.
-3. Review coverage and candidate passports. Choose the assets to reconstruct.
-4. Request the full category-specific draft files, evidence, and validation plan. Review actual test results where supported. Do not treat generated plans as passed tests.
+Explicit authorized UTF-8 files → source hashes and search → host proposals → exact evidence verification → review passports → construction request → host-generated files → structural validation → deterministic draft ZIP → integrity verification.
 
-Never provide account passwords, API secrets, or unrelated private conversations. Do not upload extracted material without authorization. The full standalone SDK is not included in this preview.
+Ten categories, 258 required section slots, 67 verification axes. Missing or conflicting required evidence blocks construction. Asset claims and generated artifacts remain REVIEW_ONLY. This preview does not enumerate account history, automatically invoke an LLM, run untrusted generated code, or approve distribution. It is not the full private ACV SDK. Exact quotes and hashes are not proof of semantic truth or rights. See [SECURITY.md](SECURITY.md) for operating boundaries.

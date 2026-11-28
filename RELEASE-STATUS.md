@@ -1,16 +1,16 @@
-# Release status — 0.1-preview.1
+# Release status
 
-Distribution scope: public host-native instructions and construction profiles only.
+Public host-native instruction preview and Python host-exchange alpha 0.1.0a1.
 
 | Capability | Status |
 | --- | --- |
-| Discovery and semantic analysis | Host-guided; depends on available authorized retrieval and model |
-| Evidence-linked passports and ten categories | Instruction contract |
-| 258 construction section slots and 67 test axes | Included in profiles |
-| Draft reconstruction, critique and repair | Host-guided |
-| Automatic comprehensive account history access | Not included |
-| Standalone executable Python SDK and model runtime | Not included |
-| Independent end-to-end benchmark and actual isolated execution | Not established for this preview |
-| Full production release | Not approved |
+| Authorized host-guided discovery | Instructions; depends on host access |
+| Python source plan, search, evidence review | Implemented and locally tested |
+| Ten category profiles | 258 section slots, 67 axes |
+| Draft construction request, structural validation, ZIP packaging | Implemented and locally tested with synthetic responses |
+| Automatic account-wide enumeration or local LLM inference | Not included |
+| Signed source grants, staged model orchestration, independent sandbox/QA | Not included in this public alpha |
+| Full private SDK | Not published |
+| Production semantic and functional acceptance | Not established |
 
-The preview contains no private project transcripts, source code from the unreleased SDK, model weights, credentials, or independent approvals. No claim of external certification or measured production quality. Generated assets require separate review and rights before publication. No license for any withheld implementation is granted by this preview.
+Validation: 18 tests passed from the locally installed wheel under Linux CPython 3.13.5, outside the source checkout. Synthetic examples exercise all ten packaging profiles, not ten independently working assets. Wheel SHA-256: 94ee10c155ac1e24cc3eff05436e8610ac043205d8a6af3cf3f940f8c61df28f. The locally built wheel is not a GitHub Release asset. The package has no runtime dependencies. Other platforms and Python versions have not been tested in this run. No public redistribution license for the private SDK is granted. The public preview's license selection remains for the owner; public visibility is not an open-source license.
