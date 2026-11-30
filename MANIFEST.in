@@ -1,0 +1,11 @@
+include CHANGELOG.md
+include QUICKSTART.fa.md
+include RELEASE-STATUS.md
+include SECURITY.md
+include UIEE.md
+include CONTRIBUTING.md
+graft docs
+graft examples
+graft skills
+graft tests
+global-exclude *.py[cod]

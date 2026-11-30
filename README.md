@@ -1,33 +1,40 @@
 # Universal Extraction Engine (UIEE)
 
-Public preview: Python host-exchange package `0.1.0a1` and host-native skill.
+UIEE turns authorized text sources into evidence-linked asset drafts. A compatible AI host interprets the sources and proposes findings. The public Python SDK checks the source hashes and exact spans, builds a profile-specific request, and validates and packages the proposed files.
 
-UIEE separates semantic reasoning by an authorized AI host from deterministic local evidence checking and draft packaging. The public Python implementation is dependency-free at runtime and does not contact a model or external service.
+The public release track is **Host Exchange 0.1.0a1**, a preview for review workflows. It uses Python 3.11 or newer and has no runtime dependencies or required paid API.
 
-## Start here
+## Choose how to start
 
-- [Host-native workflow](UIEE.md) — use in an AI conversation environment with supported retrieval.
-- [Portable skill](skills/uiee/SKILL.md) and [asset profiles](skills/uiee/references/asset-profiles.md).
-- [Python workflow](docs/PYTHON.md) and [synthetic example](examples/demo.py).
-- [Persian quick start](QUICKSTART.fa.md) and [release status](RELEASE-STATUS.md).
+| What you want to do | Start here |
+|---|---|
+| Use UIEE in a compatible AI host | [Open the self-contained instructions](UIEE.md) or [download the portable skill](downloads/uiee-host-native-0.1.0a1.zip). |
+| Run locally with Python | [Download the Wheel](downloads/uiee_host_exchange-0.1.0a1-py3-none-any.whl) or [get the source distribution](downloads/uiee_host_exchange-0.1.0a1.tar.gz). |
+| Try the complete local workflow with synthetic input | [Run the executable example](#try-the-synthetic-example). |
+| راه‌اندازی به فارسی | [راهنمای سریع فارسی](QUICKSTART.fa.md) |
 
-## Install
+## Install from the repository
 
-Python 3.11 or newer, from this repository checkout:
+With the repository files downloaded, run:
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install .
+python -m pip install --no-deps downloads/uiee_host_exchange-0.1.0a1-py3-none-any.whl
 uiee --help
-python -m unittest discover -s tests -v
-python examples/demo.py
 ```
 
-The virtual environment activation command above is for POSIX shells. Build tooling requires setuptools; no mandatory paid API or runtime package dependencies.
+In Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. You can also run `python -m uiee` inside the environment. The [download manifest](downloads/SHA256SUMS) records SHA-256 for each artifact.
 
-## Pipeline
+## Try the synthetic example
 
-Explicit authorized UTF-8 files → source hashes and search → host proposals → exact evidence verification → review passports → construction request → host-generated files → structural validation → deterministic draft ZIP → integrity verification.
+```sh
+python examples/demo.py --output demo-draft.zip
+uiee verify demo-draft.zip -o demo-integrity.json
+```
 
-Ten categories, 258 required section slots, 67 verification axes. Missing or conflicting required evidence blocks construction. Asset claims and generated artifacts remain REVIEW_ONLY. This preview does not enumerate account history, automatically invoke an LLM, run untrusted generated code, or approve distribution. It is not the full private ACV SDK. Exact quotes and hashes are not proof of semantic truth or rights. See [SECURITY.md](SECURITY.md) for operating boundaries.
+The example produces a reviewed SKILL hypothesis, a construction request, and a draft ZIP with its integrity report. It uses sample proposals supplied by the example so you can complete the workflow offline. For your own authorized text, use the [Python exchange guide](docs/PYTHON.md) with your authorized AI host.
+
+## Supported scope
+
+The public workflow covers ten asset categories with 258 section slots and 67 validation axes. Plan and search operate on explicit UTF-8 files. Discovery inside an AI host depends on the access granted to that host. Outputs are review drafts. Use the [release status](RELEASE-STATUS.md), [architecture](docs/ARCHITECTURE.md), and [security notes](SECURITY.md) for scope and operating details.

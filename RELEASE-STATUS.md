@@ -1,16 +1,16 @@
-# Release status
+# Public release status
 
-Public host-native instruction preview and Python host-exchange alpha 0.1.0a1.
+The supported public track is **Host Exchange 0.1.0a1** and the portable Host-Native skill.
 
-| Capability | Status |
-| --- | --- |
-| Authorized host-guided discovery | Instructions; depends on host access |
-| Python source plan, search, evidence review | Implemented and locally tested |
-| Ten category profiles | 258 section slots, 67 axes |
-| Draft construction request, structural validation, ZIP packaging | Implemented and locally tested with synthetic responses |
-| Automatic account-wide enumeration or local LLM inference | Not included |
-| Signed source grants, staged model orchestration, independent sandbox/QA | Not included in this public alpha |
-| Full private SDK | Not published |
-| Production semantic and functional acceptance | Not established |
+| Capability | Evidence or scope |
+|---|---|
+| Host-guided discovery | Operates within the compatible host's actual source access |
+| Python source plan, search, evidence review | Tested against the distributed public Wheel |
+| Ten category profiles | 258 section slots and 67 validation axes |
+| Construction request, draft ZIP, integrity check | Complete synthetic example and regression coverage |
+| Automatic account-wide discovery, local LLM and signed grants | Outside the public preview scope |
+| Production acceptance and redistribution of the advanced SDK | Pending separate quality, acceptance and rights decisions |
 
-Validation: 18 tests passed from the locally installed wheel under Linux CPython 3.13.5, outside the source checkout. Synthetic examples exercise all ten packaging profiles, not ten independently working assets. Wheel SHA-256: 94ee10c155ac1e24cc3eff05436e8610ac043205d8a6af3cf3f940f8c61df28f. The locally built wheel is not a GitHub Release asset. The package has no runtime dependencies. Other platforms and Python versions have not been tested in this run. No public redistribution license for the private SDK is granted. The public preview's license selection remains for the owner; public visibility is not an open-source license.
+The Wheel retains its original SHA-256 `94ee10c155ac1e24cc3eff05436e8610ac043205d8a6af3cf3f940f8c61df28f`. See [downloads](downloads/) for the package, source archive, skill and hashes. See the [validation log](downloads/VALIDATION.md) for confirmed environments. The workflow matrix defines additional platform checks.
+
+The public implementation has zero required runtime dependencies. Public visibility does not by itself grant an open-source license. The preview's general reuse and redistribution terms have not been selected by the owner.
