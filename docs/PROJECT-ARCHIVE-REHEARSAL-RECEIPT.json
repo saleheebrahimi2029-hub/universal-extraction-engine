@@ -1,0 +1,23 @@
+{
+  "excluded_projects": 1,
+  "fixture_project_count": 3,
+  "fixture_seconds": 1.609,
+  "initial": {
+    "reused": 0,
+    "written": 178
+  },
+  "large_attachment_bytes": 700000000,
+  "limits": "synthetic format only; Linux process measurement; no real source or mobile trial",
+  "max_part_bytes": 4000000,
+  "output_directory_file_bytes": 700032978,
+  "peak_rss_linux_kib": 20188,
+  "recover_seconds": 1.798,
+  "resume_and_verify_seconds": 3.012,
+  "resumed": {
+    "reused": 176,
+    "written": 2
+  },
+  "selected_projects": 2,
+  "verify_seconds": 1.166,
+  "zip_bytes": 700003284
+}

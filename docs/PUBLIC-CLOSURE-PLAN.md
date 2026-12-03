@@ -62,3 +62,9 @@ The [review passport](REVIEW-PASSPORT.fa-en.md) separates source correspondence
 from semantics, authorship, rights, execution and independent approval.
 Optional ZIP binding validates exact request linkage and archive integrity,
 not independent reuse or acceptance.
+
+The [selected-project archive rehearsal](PROJECT-ARCHIVE-REHEARSAL.fa-en.md)
+exercises explicit two-of-three project scope, revision and branch metadata,
+attachment dispositions, and hash-checked small-part recovery at a synthetic
+700 MB volume. It is not a provider parser, mobile trial, or evidence of a
+real host acceptance gate.
