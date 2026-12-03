@@ -53,3 +53,7 @@ exact FA/EN recovery, selected-plan reconstruction and local deletion fencing.
 The [100–10,000 synthetic receipt](CORPUS-SCALE-RECEIPT.json) is a local
 engineering witness, not real host scale, thread reconstruction, semantic
 acceptance, or permission to release.
+
+[Explicit declaration intake](EXPLICIT-DECLARATIONS.fa-en.md) extracts
+machine-readable, author-declared evidence drafts. It is not proof of
+generalized semantic extraction, independent label accuracy, or approval.

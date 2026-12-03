@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import engine as e
 from . import corpus
+from .declarations import discover
 from .benchmark import evaluate
 from .host_import import import_bundle
 
@@ -61,6 +62,8 @@ def main(argv=None):
         p.add_argument("directory"); p.add_argument("host"); p.add_argument("project")
         p.add_argument("source_ids",nargs="+"); p.add_argument("--authorized",action="store_true")
         p.add_argument("-o",required=True)
+    p = subs.add_parser("discover-declared",help="Extract explicit source declarations as review evidence")
+    p.add_argument("plan"); p.add_argument("--authorized",action="store_true"); p.add_argument("-o",required=True)
     args = parser.parse_args(argv)
     try:
         command = args.command
@@ -72,6 +75,9 @@ def main(argv=None):
             result = e.verify_archive(read(args.archive))
         elif command == "benchmark":
             result = evaluate(e.decode(read(args.corpus)), e.decode(read(args.predictions)))
+        elif command == "discover-declared":
+            e.require(args.authorized, "DECLARATION_AUTHORIZATION_REQUIRED")
+            result = discover(e.decode(read(args.plan)),authorized=args.authorized)
         elif command == "corpus-init":
             e.require(not os.path.lexists(args.o), "OUTPUT_EXISTS")
             result = corpus.create(args.directory,host=args.host,project=args.project,
