@@ -16,14 +16,19 @@ class EngineTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.source = self.root / "source.txt"
-        self.source.write_text("Observed purpose. روش نمونه. Independent input and output.", encoding="utf-8")
+        self.source.write_text("Observed purpose. روش نمونه. Independent input. Separate output.", encoding="utf-8")
         self.plan = e.plan([self.source], authorized=True)
 
     def proposal(self, category):
         text = self.plan["sources"][0]["text"]
-        quote = "روش نمونه"
-        start = text.index(quote)
-        return {"plan_digest": self.plan["plan_digest"], "assets": [{"type": category, "name": "Synthetic fixture", "fields": [{"field": field, "source": "S01", "start": start, "end": start + len(quote), "quote": quote} for field in e.profile(category)["fields"]]}]}
+        quotes = ["Observed purpose", "روش نمونه", "Independent input", "Separate output"]
+        fields = []
+        for field, quote in zip(e.profile(category)["fields"], quotes):
+            start = text.index(quote)
+            fields.append({"field": field, "source": "S01", "start": start,
+                           "end": start + len(quote), "quote": quote})
+        return {"plan_digest": self.plan["plan_digest"],
+                "assets": [{"type": category, "name": "Synthetic fixture", "fields": fields}]}
 
     def draft(self, category):
         props = self.proposal(category)

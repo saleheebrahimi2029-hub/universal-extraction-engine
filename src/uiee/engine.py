@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import re
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -127,6 +128,38 @@ def check_plan(plan_data):
     return index
 
 
+def _quote_key(quote):
+    """Normalize for repeat detection only, never for source offsets."""
+    return " ".join(unicodedata.normalize("NFC", quote).casefold().split())
+
+
+def _distinct_evidence(fields, facts):
+    """Find one mutually disjoint, nonduplicate quotation per required field.
+
+    This is a bounded anti-overclaim preflight, not a relevance classifier. A
+    passage can be split into nonoverlapping exact clauses when it truly
+    describes different fields. Candidate size and required fields are bounded.
+    """
+    group = {key: [] for key in fields}
+    for fact in facts:
+        group[fact["field"]].append((fact["source"], fact["start"], fact["end"],
+                                     _quote_key(fact["quote"])))
+    options = sorted(group.values(), key=len)
+
+    def select(remaining, picked):
+        if not remaining:
+            return True
+        for src, start, end, quote in remaining[0]:
+            if any(quote == q or (src == s and start < b and a < end)
+                   for s, a, b, q in picked):
+                continue
+            if select(remaining[1:], (*picked, (src, start, end, quote))):
+                return True
+        return False
+
+    return select(options, ())
+
+
 def review(plan_data, proposals):
     """Validate model-proposed evidence. A valid anchor is not semantic truth."""
     index = check_plan(plan_data)
@@ -155,8 +188,12 @@ def review(plan_data, proposals):
             facts.append({**field, "source_sha256": source["sha256"], "id": digest(field)})
         missing = sorted(set(p["fields"]) - {f["field"] for f in facts})
         conflicts = sorted(k for k in p["fields"] if len({f["quote"] for f in facts if f["field"] == k}) > 1)
+        sufficient_spans = not missing and _distinct_evidence(p["fields"], facts)
         candidate = {"type": p["type"], "name": name, "facts": facts, "missing": missing, "conflicts": conflicts,
-                     "state": "DISCOVERY_LEAD" if missing else "REVIEW_DRAFT"}
+                     "state": ("DISCOVERY_LEAD" if missing else
+                               "REVIEW_DRAFT" if sufficient_spans else "EVIDENCE_REVIEW_REQUIRED")}
+        if not missing and not sufficient_spans:
+            candidate["evidence_issues"] = ["INSUFFICIENT_DISTINCT_FIELD_EVIDENCE"]
         cid = digest(candidate)
         require(cid not in ids, "DUPLICATE_ASSET")
         ids.add(cid)
