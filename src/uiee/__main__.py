@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from . import engine as e
+from .benchmark import evaluate
 
 
 def read(path):
@@ -37,6 +38,8 @@ def main(argv=None):
             p.add_argument("response")
         p.add_argument("-o", required=True)
     p = subs.add_parser("verify"); p.add_argument("archive"); p.add_argument("-o", required=True)
+    p = subs.add_parser("benchmark", help="Score an offline labeled case matrix")
+    p.add_argument("corpus"); p.add_argument("predictions"); p.add_argument("-o", required=True)
     args = parser.parse_args(argv)
     try:
         command = args.command
@@ -46,6 +49,8 @@ def main(argv=None):
             result = e.profile(args.category)
         elif command == "verify":
             result = e.verify_archive(read(args.archive))
+        elif command == "benchmark":
+            result = evaluate(e.decode(read(args.corpus)), e.decode(read(args.predictions)))
         else:
             plan = e.decode(read(args.plan))
             if command == "search":

@@ -32,3 +32,9 @@ uiee verify demo-draft-a2.zip -o demo-integrity-a2.json
 Never use real private corpora in GitHub test artifacts. Do not publish
 candidate wheels, private candidate contents, user material or private source
 paths on the basis of these tests.
+
+## Evaluation implementation
+
+This draft now includes an [offline benchmark scorer](BENCHMARK.md) and
+a synthetic ten-category, two-language smoke run. These close tooling for
+reproducible scoring, not the independent benchmark or the release gate.
