@@ -38,3 +38,10 @@ paths on the basis of these tests.
 This draft now includes an [offline benchmark scorer](BENCHMARK.md) and
 a synthetic ten-category, two-language smoke run. These close tooling for
 reproducible scoring, not the independent benchmark or the release gate.
+
+## Host intake implementation
+
+The [host intake adapter](HOST-IMPORT.fa-en.md) validates bounded snapshots
+supplied by an authorized operator and reports allowlist coverage. It closes
+the offline exchange portion of Wave 2, not provider integration, account
+enumeration, durable recovery, or scale validation.

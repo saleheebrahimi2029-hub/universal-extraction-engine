@@ -46,3 +46,9 @@ Draft 0.1.0a2 for review, not a stable release.
 Engineering evidence and rerun instructions: [benchmark contract](BENCHMARK.md)
 and [closure plan](PUBLIC-CLOSURE-PLAN.md). The implementation and Linux receipt
 refer to commit `9e21176df8c2732eaa1f259b43de5eb250d43548`.
+
+## گام بعدی اجرا شد / Host intake increment
+
+[قرارداد و اجرای نمونهٔ ورود منابع میزبان](HOST-IMPORT.fa-en.md) اکنون مسیر
+آفلاین ورود، ثبت موارد نرسیده و جلوگیری از ورود رکورد خارج از فهرست مجاز را
+شرح می‌دهد. این گام جای اتصال زنده، مجوز امضاشده و پایلوت را نمی‌گیرد.

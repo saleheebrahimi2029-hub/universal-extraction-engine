@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import engine as e
 from .benchmark import evaluate
+from .host_import import import_bundle
 
 
 def read(path):
@@ -40,6 +41,9 @@ def main(argv=None):
     p = subs.add_parser("verify"); p.add_argument("archive"); p.add_argument("-o", required=True)
     p = subs.add_parser("benchmark", help="Score an offline labeled case matrix")
     p.add_argument("corpus"); p.add_argument("predictions"); p.add_argument("-o", required=True)
+    p = subs.add_parser("host-import", help="Validate and import an operator-allowlisted offline host bundle")
+    p.add_argument("allowlist"); p.add_argument("bundle"); p.add_argument("--authorized", action="store_true")
+    p.add_argument("-o", required=True)
     args = parser.parse_args(argv)
     try:
         command = args.command
@@ -51,6 +55,10 @@ def main(argv=None):
             result = e.verify_archive(read(args.archive))
         elif command == "benchmark":
             result = evaluate(e.decode(read(args.corpus)), e.decode(read(args.predictions)))
+        elif command == "host-import":
+            e.require(args.authorized, "HOST_AUTHORIZATION_REQUIRED")
+            result = import_bundle(e.decode(read(args.allowlist)), e.decode(read(args.bundle)),
+                                   authorized=args.authorized)
         else:
             plan = e.decode(read(args.plan))
             if command == "search":

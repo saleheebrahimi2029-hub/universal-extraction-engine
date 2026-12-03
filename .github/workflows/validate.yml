@@ -44,3 +44,6 @@ jobs:
       - run: python examples/benchmark_demo.py benchmark-inputs
       - run: uiee benchmark benchmark-inputs/corpus.json benchmark-inputs/predictions.json -o benchmark-report.json
       - run: python -c "import json; r=json.load(open('benchmark-report.json', encoding='utf-8')); assert r['numerical_thresholds_met'] and r['evaluation_kind']=='SYNTHETIC_SMOKE_ONLY' and not r['release_authorized']"
+      - run: python examples/host_import_demo.py host-fixtures
+      - run: uiee host-import host-fixtures/allowlist.json host-fixtures/bundle.json --authorized -o host-import.json
+      - run: python -c "import json; r=json.load(open('host-import.json', encoding='utf-8'))['receipt']; assert r['imported_source_count']==1 and r['coverage']=='ALLOWLIST_PARTIAL' and not r['account_coverage_verified']"

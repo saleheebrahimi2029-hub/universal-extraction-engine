@@ -113,7 +113,7 @@ def plan(paths, *, authorized=False):
 def check_plan(plan_data):
     require(isinstance(plan_data, dict) and set(plan_data) == {"schema", "sources", "scope", "plan_digest"}, "PLAN_SCHEMA")
     body = {k: v for k, v in plan_data.items() if k != "plan_digest"}
-    require(body["schema"] == "uiee.public-plan/v1" and body["scope"] == "EXPLICIT_LOCAL_FILES_ONLY" and digest(body) == plan_data["plan_digest"], "PLAN_DIGEST")
+    require(body["schema"] == "uiee.public-plan/v1" and body["scope"] in ("EXPLICIT_LOCAL_FILES_ONLY", "EXPLICIT_HOST_RECORDS_ONLY") and digest(body) == plan_data["plan_digest"], "PLAN_DIGEST")
     require(isinstance(body["sources"], list) and 1 <= len(body["sources"]) <= 20, "SOURCE_COUNT")
     index = {}
     seen = set()
