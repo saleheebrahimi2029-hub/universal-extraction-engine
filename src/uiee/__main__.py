@@ -7,6 +7,7 @@ from pathlib import Path
 from . import engine as e
 from . import corpus
 from .declarations import discover
+from . import passport
 from .benchmark import evaluate
 from .host_import import import_bundle
 
@@ -64,6 +65,12 @@ def main(argv=None):
         p.add_argument("-o",required=True)
     p = subs.add_parser("discover-declared",help="Extract explicit source declarations as review evidence")
     p.add_argument("plan"); p.add_argument("--authorized",action="store_true"); p.add_argument("-o",required=True)
+    for action in ("passport","passport-verify"):
+        p=subs.add_parser(action,help="Build or verify a source-bound review passport")
+        p.add_argument("plan"); p.add_argument("proposals")
+        p.add_argument("candidate" if action=="passport" else "passport")
+        p.add_argument("--draft"); p.add_argument("--authorized",action="store_true")
+        p.add_argument("-o",required=True)
     args = parser.parse_args(argv)
     try:
         command = args.command
@@ -75,6 +82,15 @@ def main(argv=None):
             result = e.verify_archive(read(args.archive))
         elif command == "benchmark":
             result = evaluate(e.decode(read(args.corpus)), e.decode(read(args.predictions)))
+        elif command in ("passport","passport-verify"):
+            e.require(args.authorized, "PASSPORT_AUTHORIZATION_REQUIRED")
+            plan_data, proposals=e.decode(read(args.plan)),e.decode(read(args.proposals))
+            archive=read(args.draft) if args.draft else None
+            if command=="passport":
+                result=passport.build(plan_data,proposals,args.candidate,archive=archive,authorized=True)
+            else:
+                result=passport.verify(e.decode(read(args.passport)),plan_data,proposals,
+                                       archive=archive,authorized=True)
         elif command == "discover-declared":
             e.require(args.authorized, "DECLARATION_AUTHORIZATION_REQUIRED")
             result = discover(e.decode(read(args.plan)),authorized=args.authorized)

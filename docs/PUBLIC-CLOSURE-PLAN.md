@@ -57,3 +57,8 @@ acceptance, or permission to release.
 [Explicit declaration intake](EXPLICIT-DECLARATIONS.fa-en.md) extracts
 machine-readable, author-declared evidence drafts. It is not proof of
 generalized semantic extraction, independent label accuracy, or approval.
+
+The [review passport](REVIEW-PASSPORT.fa-en.md) separates source correspondence
+from semantics, authorship, rights, execution and independent approval.
+Optional ZIP binding validates exact request linkage and archive integrity,
+not independent reuse or acceptance.
