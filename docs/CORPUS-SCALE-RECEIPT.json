@@ -1,0 +1,71 @@
+{
+  "host_coverage_verified": false,
+  "measurements": [
+    {
+      "batches": 5,
+      "exact_spans": [
+        {
+          "end": 28,
+          "start": 0
+        },
+        {
+          "end": 50,
+          "start": 30
+        }
+      ],
+      "ingestion_seconds": 0.0053,
+      "persisted_retrieval_fa_en": true,
+      "replay_after_forget_inert": true,
+      "restored_for_review": true,
+      "sqlite_bytes": 57344,
+      "synthetic_conversation_rows": 100,
+      "synthetic_utf8_bytes": 6400,
+      "two_lookups_seconds": 0.0015
+    },
+    {
+      "batches": 50,
+      "exact_spans": [
+        {
+          "end": 28,
+          "start": 0
+        },
+        {
+          "end": 50,
+          "start": 30
+        }
+      ],
+      "ingestion_seconds": 0.0537,
+      "persisted_retrieval_fa_en": true,
+      "replay_after_forget_inert": true,
+      "restored_for_review": true,
+      "sqlite_bytes": 266240,
+      "synthetic_conversation_rows": 1000,
+      "synthetic_utf8_bytes": 64000,
+      "two_lookups_seconds": 0.0046
+    },
+    {
+      "batches": 500,
+      "exact_spans": [
+        {
+          "end": 28,
+          "start": 0
+        },
+        {
+          "end": 50,
+          "start": 30
+        }
+      ],
+      "ingestion_seconds": 0.6928,
+      "persisted_retrieval_fa_en": true,
+      "replay_after_forget_inert": true,
+      "restored_for_review": true,
+      "sqlite_bytes": 2383872,
+      "synthetic_conversation_rows": 10000,
+      "synthetic_utf8_bytes": 640000,
+      "two_lookups_seconds": 0.0233
+    }
+  ],
+  "release_authorized": false,
+  "scope": "SYNTHETIC_ROWS_ONLY",
+  "semantics_verified": false
+}

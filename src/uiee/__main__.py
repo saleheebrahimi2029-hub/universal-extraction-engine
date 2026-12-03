@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from . import engine as e
+from . import corpus
 from .benchmark import evaluate
 from .host_import import import_bundle
 
@@ -44,6 +45,22 @@ def main(argv=None):
     p = subs.add_parser("host-import", help="Validate and import an operator-allowlisted offline host bundle")
     p.add_argument("allowlist"); p.add_argument("bundle"); p.add_argument("--authorized", action="store_true")
     p.add_argument("-o", required=True)
+    p = subs.add_parser("corpus-init", help="Create a scoped private local corpus")
+    p.add_argument("directory"); p.add_argument("host"); p.add_argument("project")
+    p.add_argument("--authorized", action="store_true"); p.add_argument("-o", required=True)
+    p = subs.add_parser("corpus-ingest", help="Commit one bounded allowlisted host snapshot")
+    p.add_argument("directory"); p.add_argument("allowlist"); p.add_argument("bundle")
+    p.add_argument("--authorized", action="store_true"); p.add_argument("-o", required=True)
+    p = subs.add_parser("corpus-find", help="Find exact original spans in active scope")
+    p.add_argument("directory"); p.add_argument("host"); p.add_argument("project"); p.add_argument("query")
+    p.add_argument("--limit",type=int,default=100); p.add_argument("--authorized",action="store_true")
+    p.add_argument("-o",required=True)
+    for command,help_text in (("corpus-forget","Remove explicit local records and fence reimport"),
+                              ("corpus-restore","Rebuild a bounded plan from explicitly selected records")):
+        p = subs.add_parser(command,help=help_text)
+        p.add_argument("directory"); p.add_argument("host"); p.add_argument("project")
+        p.add_argument("source_ids",nargs="+"); p.add_argument("--authorized",action="store_true")
+        p.add_argument("-o",required=True)
     args = parser.parse_args(argv)
     try:
         command = args.command
@@ -55,6 +72,25 @@ def main(argv=None):
             result = e.verify_archive(read(args.archive))
         elif command == "benchmark":
             result = evaluate(e.decode(read(args.corpus)), e.decode(read(args.predictions)))
+        elif command == "corpus-init":
+            e.require(not os.path.lexists(args.o), "OUTPUT_EXISTS")
+            result = corpus.create(args.directory,host=args.host,project=args.project,
+                                   authorized=args.authorized)
+        elif command == "corpus-ingest":
+            e.require(args.authorized, "CORPUS_AUTHORIZATION_REQUIRED")
+            e.require(not os.path.lexists(args.o), "OUTPUT_EXISTS")
+            result = corpus.ingest(args.directory,e.decode(read(args.allowlist)),
+                                   e.decode(read(args.bundle)),authorized=args.authorized)
+        elif command == "corpus-restore":
+            result = corpus.restore(args.directory,args.source_ids,host=args.host,project=args.project,
+                                    authorized=args.authorized)
+        elif command == "corpus-forget":
+            e.require(not os.path.lexists(args.o), "OUTPUT_EXISTS")
+            result = corpus.forget(args.directory,args.source_ids,host=args.host,project=args.project,
+                                   authorized=args.authorized)
+        elif command == "corpus-find":
+            result = corpus.find(args.directory,args.query,host=args.host,project=args.project,
+                                 authorized=args.authorized,limit=args.limit)
         elif command == "host-import":
             e.require(args.authorized, "HOST_AUTHORIZATION_REQUIRED")
             result = import_bundle(e.decode(read(args.allowlist)), e.decode(read(args.bundle)),

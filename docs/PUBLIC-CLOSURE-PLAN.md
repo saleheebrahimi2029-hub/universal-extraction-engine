@@ -45,3 +45,11 @@ The [host intake adapter](HOST-IMPORT.fa-en.md) validates bounded snapshots
 supplied by an authorized operator and reports allowlist coverage. It closes
 the offline exchange portion of Wave 2, not provider integration, account
 enumeration, durable recovery, or scale validation.
+
+## Local recovery implementation
+
+The [local corpus](CORPUS-RECOVERY.fa-en.md) adds bounded transactional intake,
+exact FA/EN recovery, selected-plan reconstruction and local deletion fencing.
+The [100–10,000 synthetic receipt](CORPUS-SCALE-RECEIPT.json) is a local
+engineering witness, not real host scale, thread reconstruction, semantic
+acceptance, or permission to release.
