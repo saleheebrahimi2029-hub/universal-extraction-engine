@@ -18,12 +18,32 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python scripts/verify_downloads.py
+      - name: Verify immutable a1 downloads against their released source
+        run: python scripts/verify_downloads.py --source-ref 78d1ed67662148db8dcbbe4c6d7eba0b3ac23a7c
       - run: python -m pip install --no-deps ./downloads/uiee_host_exchange-0.1.0a1-py3-none-any.whl
       - run: python -m pip check
+      - name: Validate the shipped a1 wheel with its original test and demo inputs
+        shell: bash
+        run: |
+          git worktree add --detach release-a1-check 78d1ed67662148db8dcbbe4c6d7eba0b3ac23a7c
+          cd release-a1-check
+          python -m unittest discover -s tests -v
+          python examples/demo.py --output a1-demo-draft.zip
+          uiee verify a1-demo-draft.zip -o a1-demo-integrity.json
+      - name: Install and validate the unreleased a2 source candidate
+        run: python -m pip install --force-reinstall --no-deps .
+      - run: python -m pip check
       - run: python -m unittest discover -s tests -v
-      - run: python examples/demo.py --output demo-draft.zip
-      - run: uiee verify demo-draft.zip -o demo-integrity.json
+      - run: python examples/demo.py --output a2-demo-draft.zip
+      - run: uiee verify a2-demo-draft.zip -o a2-demo-integrity.json
+      - run: python examples/benchmark_demo.py benchmark-inputs
+      - run: uiee benchmark benchmark-inputs/corpus.json benchmark-inputs/predictions.json -o benchmark-report.json
+      - run: python -c "import json; r=json.load(open('benchmark-report.json', encoding='utf-8')); assert r['numerical_thresholds_met'] and r['evaluation_kind']=='SYNTHETIC_SMOKE_ONLY' and not r['release_authorized']"
+      - run: python examples/host_import_demo.py host-fixtures
+      - run: uiee host-import host-fixtures/allowlist.json host-fixtures/bundle.json --authorized -o host-import.json
+      - run: python -c "import json; r=json.load(open('host-import.json', encoding='utf-8'))['receipt']; assert r['imported_source_count']==1 and r['coverage']=='ALLOWLIST_PARTIAL' and not r['account_coverage_verified']"

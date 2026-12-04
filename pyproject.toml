@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uiee-host-exchange"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Local evidence-bound host exchange and draft packaging for UIEE"
 requires-python = ">=3.11"
 readme = "README.md"

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased 0.1.0a2
+
+- Distinguish reused or overlapping evidence from a construction-eligible review draft across all ten profiles.
+- Add regression coverage for FA/EN single-quotation reuse; no semantic or release claim.
+- Verify the unchanged a1 wheel against its own source and test a2 as a separate source candidate.
+
 ## 0.1.0a1 — public Python host-exchange preview
 
 - Installable Python package and CLI; no runtime dependency.
