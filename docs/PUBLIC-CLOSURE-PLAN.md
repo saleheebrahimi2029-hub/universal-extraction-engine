@@ -68,3 +68,8 @@ exercises explicit two-of-three project scope, revision and branch metadata,
 attachment dispositions, and hash-checked small-part recovery at a synthetic
 700 MB volume. It is not a provider parser, mobile trial, or evidence of a
 real host acceptance gate.
+
+[Untagged-text lead discovery](TEXT-LEADS.fa-en.md) adds a conservative
+bilingual review queue and exact-offset verifier. It does not create
+construction proposals, interpret arbitrary negation, or satisfy any
+independent semantic acceptance threshold.

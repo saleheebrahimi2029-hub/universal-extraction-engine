@@ -8,6 +8,7 @@ from . import engine as e
 from . import corpus
 from .declarations import discover
 from . import passport
+from . import text_leads
 from .benchmark import evaluate
 from .host_import import import_bundle
 
@@ -65,6 +66,13 @@ def main(argv=None):
         p.add_argument("-o",required=True)
     p = subs.add_parser("discover-declared",help="Extract explicit source declarations as review evidence")
     p.add_argument("plan"); p.add_argument("--authorized",action="store_true"); p.add_argument("-o",required=True)
+    for action in ("text-leads", "text-leads-verify"):
+        p = subs.add_parser(action, help="Find or reproduce offline untagged-text review leads")
+        p.add_argument("plan")
+        if action == "text-leads-verify":
+            p.add_argument("report")
+        p.add_argument("--authorized", action="store_true")
+        p.add_argument("-o", required=True)
     for action in ("passport","passport-verify"):
         p=subs.add_parser(action,help="Build or verify a source-bound review passport")
         p.add_argument("plan"); p.add_argument("proposals")
@@ -91,6 +99,13 @@ def main(argv=None):
             else:
                 result=passport.verify(e.decode(read(args.passport)),plan_data,proposals,
                                        archive=archive,authorized=True)
+        elif command in ("text-leads", "text-leads-verify"):
+            e.require(args.authorized, "TEXT_LEADS_AUTHORIZATION_REQUIRED")
+            plan_data = e.decode(read(args.plan))
+            if command == "text-leads":
+                result = text_leads.scan(plan_data, authorized=True)
+            else:
+                result = text_leads.verify(e.decode(read(args.report)), plan_data, authorized=True)
         elif command == "discover-declared":
             e.require(args.authorized, "DECLARATION_AUTHORIZATION_REQUIRED")
             result = discover(e.decode(read(args.plan)),authorized=args.authorized)
